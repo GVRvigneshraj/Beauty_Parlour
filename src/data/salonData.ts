@@ -1,14 +1,25 @@
+import heroBride from '../assets/images/hero_south_indian_bride_1798182498566.jpg';
+import bridalGold from '../assets/images/bridal_collection_gold_1798182497569.jpg';
+import hairBraiding from '../assets/images/traditional_hair_braiding_1798182499372.jpg';
+import mehendiHands from '../assets/images/mehendi_bridal_hands_1798182499260.jpg';
+import ayurvedicSpa from '../assets/images/facial_ayurvedic_spa_1798182499271.jpg';
+import sareeDraping from '../assets/images/gallery_saree_draping_1798182499345.jpg';
+import heroSlide1 from '../assets/images/hero_slide_1.jpg';
+import heroSlide2 from '../assets/images/hero_slide_2.jpg';
+import heroSlide3 from '../assets/images/hero_slide_3.jpg';
+import heroSlide4 from '../assets/images/hero_slide_4.jpg';
+
 export const SALON_IMAGES = {
-  heroBride: '/src/assets/images/hero_south_indian_bride_1798182498566.jpg',
-  bridalGold: '/src/assets/images/bridal_collection_gold_1798182497569.jpg',
-  hairBraiding: '/src/assets/images/traditional_hair_braiding_1798182499372.jpg',
-  mehendiHands: '/src/assets/images/mehendi_bridal_hands_1798182499260.jpg',
-  ayurvedicSpa: '/src/assets/images/facial_ayurvedic_spa_1798182499271.jpg',
-  sareeDraping: '/src/assets/images/gallery_saree_draping_1798182499345.jpg',
-  heroSlide1: '/src/assets/images/hero_slide_1.jpg',
-  heroSlide2: '/src/assets/images/hero_slide_2.jpg',
-  heroSlide3: '/src/assets/images/hero_slide_3.jpg',
-  heroSlide4: '/src/assets/images/hero_slide_4.jpg',
+  heroBride,
+  bridalGold,
+  hairBraiding,
+  mehendiHands,
+  ayurvedicSpa,
+  sareeDraping,
+  heroSlide1,
+  heroSlide2,
+  heroSlide3,
+  heroSlide4,
 } as const;
 
 export const SALON_INFO = {
