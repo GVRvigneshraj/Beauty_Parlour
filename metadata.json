@@ -1,0 +1,6 @@
+{
+  "name": "Thamarai Traditional Beauty Parlour",
+  "description": "Luxury South Indian traditional women's beauty parlour offering Kanchipuram bridal makeup, saree draping, hair braiding, mehendi, and herbal facial rituals in Chennai.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

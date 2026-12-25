@@ -1,0 +1,772 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  --color-maroon-950: #2A060C;
+  --color-maroon-900: #3E0913;
+  --color-maroon-800: #5C0F1C;
+  --color-maroon-700: #7A1626;
+  --color-rose-700: #9E2A47;
+  --color-rose-500: #B84A62;
+  --color-gold-600: #9A6F26;
+  --color-gold-500: #C69749;
+  --color-gold-400: #D9B467;
+  --color-gold-300: #EAD097;
+  --color-cream-50: #FCF9F4;
+  --color-cream-100: #FAF5EE;
+  --color-cream-200: #F3E9DC;
+  --color-peach-100: #F8E5DA;
+  --color-peach-200: #EFD2C2;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #FAF5EE;
+    color: #2A1015;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+}
+
+/* Liquid Glass surfaces tailored to South Indian luxury cream/rose/gold */
+.liquid-glass {
+  background: linear-gradient(135deg, rgba(255, 252, 248, 0.91), rgba(249, 234, 224, 0.78));
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(198, 151, 73, 0.32);
+  box-shadow:
+    0 16px 38px rgba(74, 11, 22, 0.11),
+    0 2px 6px rgba(92, 15, 28, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+}
+
+.liquid-glass-dark {
+  background: linear-gradient(135deg, rgba(58, 8, 18, 0.80), rgba(38, 5, 11, 0.68));
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border: 1px solid rgba(234, 208, 151, 0.36);
+  box-shadow:
+    0 18px 46px rgba(18, 2, 6, 0.48),
+    inset 0 1px 0 rgba(255, 245, 224, 0.24);
+}
+
+.liquid-glass-nav {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 253, 250, 0.72) 0%,
+    rgba(252, 239, 228, 0.46) 44%,
+    rgba(255, 251, 244, 0.62) 76%,
+    rgba(248, 232, 220, 0.54) 100%
+  );
+  backdrop-filter: blur(34px) saturate(210%) brightness(1.08);
+  -webkit-backdrop-filter: blur(34px) saturate(210%) brightness(1.08);
+  border-bottom: 1px solid rgba(198, 151, 73, 0.36);
+  box-shadow:
+    0 14px 36px rgba(42, 6, 12, 0.14),
+    0 2px 10px rgba(92, 15, 28, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.liquid-glass-nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    102deg,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(255, 255, 255, 0.08) 28%,
+    rgba(234, 208, 151, 0.18) 56%,
+    rgba(255, 255, 255, 0.04) 76%,
+    rgba(255, 255, 255, 0.42) 100%
+  );
+}
+
+.liquid-glass-drawer {
+  background: linear-gradient(
+    165deg,
+    rgba(255, 252, 247, 0.84) 0%,
+    rgba(249, 234, 222, 0.72) 100%
+  );
+  backdrop-filter: blur(34px) saturate(200%) brightness(1.06);
+  -webkit-backdrop-filter: blur(34px) saturate(200%) brightness(1.06);
+  border-top: 1px solid rgba(198, 151, 73, 0.32);
+  box-shadow:
+    0 22px 48px rgba(42, 6, 12, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.86);
+}
+
+.liquid-glass-hero-nav {
+  background: linear-gradient(180deg, rgba(42, 6, 12, 0.55) 0%, rgba(42, 6, 12, 0.12) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(234, 208, 151, 0.16);
+}
+
+.service-scroll-strip {
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.service-scroll-strip::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.service-tab-idle {
+  background: linear-gradient(135deg, rgba(255, 252, 248, 0.90), rgba(248, 233, 222, 0.78));
+  border: 1px solid rgba(198, 151, 73, 0.36);
+  box-shadow:
+    0 6px 16px rgba(74, 11, 22, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+/* Temple-inspired hairline ornamental border pattern */
+.temple-divider {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(198, 151, 73, 0.55) 0px,
+    rgba(198, 151, 73, 0.55) 12px,
+    transparent 12px,
+    transparent 18px,
+    rgba(158, 42, 71, 0.35) 18px,
+    rgba(158, 42, 71, 0.35) 22px,
+    transparent 22px,
+    transparent 28px
+  );
+  height: 1px;
+}
+
+/* Scroll reveal transitions — bidirectional compositor only (transform & opacity) */
+.reveal-base {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.985);
+  transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-base.reveal-left {
+  transform: translate3d(-28px, 8px, 0) scale(0.985);
+}
+
+.reveal-base.reveal-right {
+  transform: translate3d(28px, 8px, 0) scale(0.985);
+}
+
+.reveal-base.reveal-zoom {
+  transform: translate3d(0, 14px, 0) scale(0.94);
+}
+
+.reveal-base.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Smooth staggered text entrance & blur-settle for hero carousel slides */
+@keyframes heroTextRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes heroKickerReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(-14px, 0, 0);
+    letter-spacing: 0.22em;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroHeadlineClip {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 108%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroProgressRun {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-kicker-enter {
+  animation: heroKickerReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-headline-enter {
+  animation: heroHeadlineClip 0.82s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.hero-subtitle-enter {
+  animation: heroTextRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.hero-actions-enter {
+  animation: heroTextRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+}
+
+.hero-slide-progress {
+  transform-origin: left center;
+  animation: heroProgressRun 5.8s linear both;
+}
+
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1.06) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.hero-image-active {
+  opacity: 1;
+  transform: scale(1);
+  animation: heroKenBurns 6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-image-inactive {
+  opacity: 0;
+  transform: scale(1.05);
+}
+
+@keyframes reviewHoldBar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.review-hold-bar {
+  transform-origin: left center;
+  animation: reviewHoldBar 2s linear both;
+}
+
+.liquid-glass-review {
+  background-color: rgba(255, 250, 244, 0.90);
+  background-image: linear-gradient(145deg, rgba(255, 252, 247, 0.92), rgba(249, 234, 222, 0.80));
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border: 1px solid rgba(198, 151, 73, 0.42);
+  box-shadow: 0 12px 30px rgba(74, 11, 22, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+}
+
+.liquid-glass-review-active {
+  background-color: rgba(255, 253, 249, 0.98);
+  background-image: linear-gradient(145deg, rgba(255, 254, 251, 0.98), rgba(252, 239, 226, 0.94));
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  border: 1.5px solid rgba(198, 151, 73, 0.92);
+  box-shadow:
+    0 28px 60px rgba(74, 11, 22, 0.20),
+    0 8px 24px rgba(198, 151, 73, 0.20),
+    0 0 0 1px rgba(255, 255, 255, 0.85) inset,
+    inset 0 2px 0 rgba(255, 255, 255, 0.98);
+}
+
+/* Explicit CSS custom property for centered coverflow track (avoids mask-image over backdrop-filter blanking) */
+.review-carousel-vars {
+  --review-w: 84%;
+}
+
+@media (min-width: 640px) {
+  .review-carousel-vars {
+    --review-w: 64%;
+  }
+}
+
+@media (min-width: 768px) {
+  .review-carousel-vars {
+    --review-w: 52%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .review-carousel-vars {
+    --review-w: 38%;
+  }
+}
+
+/* Subtle floating jasmine petal drift */
+@keyframes petalDrift {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(18px, 14px, 0) rotate(22deg);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+    opacity: 0.25;
+  }
+}
+
+.animate-petal {
+  animation: petalDrift 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-petal-slow {
+  animation: petalDrift 13s ease-in-out infinite reverse;
+  will-change: transform, opacity;
+}
+
+/* Graceful respect for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-base {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .animate-petal,
+  .animate-petal-slow,
+  .hero-kicker-enter,
+  .hero-headline-enter,
+  .hero-subtitle-enter,
+  .hero-actions-enter,
+  .hero-slide-progress,
+  .hero-image-active,
+  .review-hold-bar,
+  .pattern-kolam-1,
+  .pattern-lotus-2,
+  .pattern-zari-wave-3,
+  .pattern-paisley-4,
+  .pattern-dark-bridal,
+  .pattern-dark-offers {
+    animation: none !important;
+    filter: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* 4-pattern seamlessly merged South Indian silk-brocade tapestry animations (GPU transform only) */
+@keyframes driftKolam1 {
+  0% { transform: translate3d(0px, 0px, 0); }
+  100% { transform: translate3d(144px, 144px, 0); }
+}
+
+@keyframes driftLotus2 {
+  0% { transform: translate3d(0px, 0px, 0); }
+  100% { transform: translate3d(-140px, 140px, 0); }
+}
+
+@keyframes driftZari3 {
+  0% { transform: translate3d(0px, 0px, 0); }
+  100% { transform: translate3d(160px, 80px, 0); }
+}
+
+@keyframes driftPaisley4 {
+  0% { transform: translate3d(0px, 0px, 0); }
+  100% { transform: translate3d(-136px, 136px, 0); }
+}
+
+/* Silky S-curve vertical cross-fade masks on outer tapestry band containers */
+.tapestry-mask-1 {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 56%,
+    rgba(0, 0, 0, 0.90) 65%,
+    rgba(0, 0, 0, 0.66) 74%,
+    rgba(0, 0, 0, 0.36) 83%,
+    rgba(0, 0, 0, 0.12) 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 56%,
+    rgba(0, 0, 0, 0.90) 65%,
+    rgba(0, 0, 0, 0.66) 74%,
+    rgba(0, 0, 0, 0.36) 83%,
+    rgba(0, 0, 0, 0.12) 92%,
+    transparent 100%
+  );
+}
+
+.tapestry-mask-mid {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.12) 6%,
+    rgba(0, 0, 0, 0.38) 12%,
+    rgba(0, 0, 0, 0.72) 18%,
+    rgba(0, 0, 0, 0.94) 24%,
+    #000 28%,
+    #000 72%,
+    rgba(0, 0, 0, 0.94) 76%,
+    rgba(0, 0, 0, 0.72) 82%,
+    rgba(0, 0, 0, 0.38) 88%,
+    rgba(0, 0, 0, 0.12) 94%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.12) 6%,
+    rgba(0, 0, 0, 0.38) 12%,
+    rgba(0, 0, 0, 0.72) 18%,
+    rgba(0, 0, 0, 0.94) 24%,
+    #000 28%,
+    #000 72%,
+    rgba(0, 0, 0, 0.94) 76%,
+    rgba(0, 0, 0, 0.72) 82%,
+    rgba(0, 0, 0, 0.38) 88%,
+    rgba(0, 0, 0, 0.12) 94%,
+    transparent 100%
+  );
+}
+
+.tapestry-mask-4 {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.12) 6%,
+    rgba(0, 0, 0, 0.36) 12%,
+    rgba(0, 0, 0, 0.68) 18%,
+    rgba(0, 0, 0, 0.92) 24%,
+    #000 30%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.12) 6%,
+    rgba(0, 0, 0, 0.36) 12%,
+    rgba(0, 0, 0, 0.68) 18%,
+    rgba(0, 0, 0, 0.92) 24%,
+    #000 30%,
+    #000 100%
+  );
+}
+
+/* Pattern 1: Graceful Jasmine Blossom & Ogee Vine Lattice (About & upper Services) */
+.pattern-kolam-1 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144' viewBox='0 0 144 144'%3E%3Cg fill='none' stroke='%23C69749' stroke-opacity='0.34' stroke-width='0.9'%3E%3Cpath d='M72 0 C96 28 116 48 144 72 C116 96 96 116 72 144 C48 116 28 96 0 72 C28 48 48 28 72 0 Z'/%3E%3Cpath d='M72 18 C90 40 104 54 126 72 C104 90 90 104 72 126 C54 104 40 90 18 72 C40 54 54 40 72 18 Z' stroke='%239E2A47' stroke-opacity='0.18' stroke-dasharray='2.5 4'/%3E%3C/g%3E%3Cg fill='none' stroke='%239E2A47' stroke-opacity='0.24' stroke-width='0.85'%3E%3Cpath d='M72 52 C78 60 78 66 72 72 C66 66 66 60 72 52 Z'/%3E%3Cpath d='M72 92 C78 84 78 78 72 72 C66 78 66 84 72 92 Z'/%3E%3Cpath d='M52 72 C60 66 66 66 72 72 C66 78 60 78 52 72 Z'/%3E%3Cpath d='M92 72 C84 66 78 66 72 72 C78 78 84 78 92 72 Z'/%3E%3C/g%3E%3Cg fill='%23C69749' fill-opacity='0.34'%3E%3Ccircle cx='72' cy='72' r='2.4'/%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='144' cy='0' r='2'/%3E%3Ccircle cx='0' cy='144' r='2'/%3E%3Ccircle cx='144' cy='144' r='2'/%3E%3Ccircle cx='72' cy='0' r='1.5'/%3E%3Ccircle cx='72' cy='144' r='1.5'/%3E%3Ccircle cx='0' cy='72' r='1.5'/%3E%3Ccircle cx='144' cy='72' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 144px 144px;
+  opacity: 0.48;
+  animation: driftKolam1 42s linear infinite;
+  will-change: transform;
+}
+
+/* Pattern 2: Stylized Thamarai Lotus & Jasmine Medallion Lattice (Services → Gallery) */
+.pattern-lotus-2 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%239E2A47' stroke-opacity='0.2' stroke-width='0.9'%3E%3Ccircle cx='70' cy='70' r='44' stroke='%23C69749' stroke-opacity='0.24' stroke-dasharray='3 4'/%3E%3Cpath d='M70 30 C82 48 82 60 70 70 C58 60 58 48 70 30 Z'/%3E%3Cpath d='M70 110 C82 92 82 80 70 70 C58 80 58 92 70 110 Z'/%3E%3Cpath d='M30 70 C48 58 60 58 70 70 C60 82 48 82 30 70 Z'/%3E%3Cpath d='M110 70 C92 58 80 58 70 70 C80 82 92 82 110 70 Z'/%3E%3Cpath d='M42 42 C58 46 66 54 70 70 C54 66 46 58 42 42 Z' stroke='%23C69749' stroke-opacity='0.26'/%3E%3Cpath d='M98 42 C82 46 74 54 70 70 C86 66 94 58 98 42 Z' stroke='%23C69749' stroke-opacity='0.26'/%3E%3Cpath d='M42 98 C58 94 66 86 70 70 C54 74 46 82 42 98 Z' stroke='%23C69749' stroke-opacity='0.26'/%3E%3Cpath d='M98 98 C82 94 74 86 70 70 C86 74 94 82 98 98 Z' stroke='%23C69749' stroke-opacity='0.26'/%3E%3C/g%3E%3Cg fill='%23C69749' fill-opacity='0.28'%3E%3Ccircle cx='70' cy='70' r='3'/%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='140' cy='0' r='2'/%3E%3Ccircle cx='0' cy='140' r='2'/%3E%3Ccircle cx='140' cy='140' r='2'/%3E%3Ccircle cx='70' cy='0' r='1.5'/%3E%3Ccircle cx='70' cy='140' r='1.5'/%3E%3Ccircle cx='0' cy='70' r='1.5'/%3E%3Ccircle cx='140' cy='70' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 140px 140px;
+  opacity: 0.48;
+  animation: driftLotus2 42s linear infinite;
+  will-change: transform;
+}
+
+/* Pattern 3: Kanchipuram Silk Zari Scalloped Waves & Temple Diamonds (Gallery & Packages) */
+.pattern-zari-wave-3 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80' viewBox='0 0 160 80'%3E%3Cg fill='none' stroke='%23C69749' stroke-opacity='0.28' stroke-width='0.95'%3E%3Cpath d='M0 40 A40 40 0 0 1 80 40 A40 40 0 0 1 160 40'/%3E%3Cpath d='M-40 80 A40 40 0 0 1 40 80 A40 40 0 0 1 120 80 A40 40 0 0 1 200 80' stroke='%239E2A47' stroke-opacity='0.18'/%3E%3Cpath d='M12 40 A28 28 0 0 1 68 40' stroke-opacity='0.22'/%3E%3Cpath d='M92 40 A28 28 0 0 1 148 40' stroke-opacity='0.22'/%3E%3Cpath d='M40 20 L48 28 L40 36 L32 28 Z' stroke='%239E2A47' stroke-opacity='0.24'/%3E%3Cpath d='M120 20 L128 28 L120 36 L112 28 Z' stroke='%239E2A47' stroke-opacity='0.24'/%3E%3Cpath d='M80 60 L88 68 L80 76 L72 68 Z' stroke='%23C69749' stroke-opacity='0.28'/%3E%3C/g%3E%3Cg fill='%23C69749' fill-opacity='0.3'%3E%3Ccircle cx='40' cy='28' r='1.8'/%3E%3Ccircle cx='120' cy='28' r='1.8'/%3E%3Ccircle cx='80' cy='68' r='1.8'/%3E%3Ccircle cx='0' cy='68' r='1.5'/%3E%3Ccircle cx='160' cy='68' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 160px 80px;
+  opacity: 0.48;
+  animation: driftZari3 40s linear infinite;
+  will-change: transform;
+}
+
+/* Pattern 4: South Indian Temple Arch & Manga (Paisley) Filigree (Beauticians, Reviews & Booking) */
+.pattern-paisley-4 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='136' height='136' viewBox='0 0 136 136'%3E%3Cg fill='none' stroke='%239E2A47' stroke-opacity='0.2' stroke-width='0.9'%3E%3Cpath d='M68 18 C92 34 98 62 68 88 C38 62 44 34 68 18 Z' stroke='%23C69749' stroke-opacity='0.28'/%3E%3Cpath d='M68 32 C82 44 85 60 68 74 C51 60 54 44 68 32 Z'/%3E%3Cpath d='M0 86 C24 102 30 130 0 156' stroke='%23C69749' stroke-opacity='0.24'/%3E%3Cpath d='M136 86 C112 102 106 130 136 156' stroke='%23C69749' stroke-opacity='0.24'/%3E%3Cpath d='M0 -50 C24 -34 30 -6 0 20' stroke='%23C69749' stroke-opacity='0.24'/%3E%3Cpath d='M136 -50 C112 -34 106 -6 136 20' stroke='%23C69749' stroke-opacity='0.24'/%3E%3Cpath d='M34 108 L40 100 L46 108 L40 116 Z' stroke='%23C69749' stroke-opacity='0.28'/%3E%3Cpath d='M90 108 L96 100 L102 108 L96 116 Z' stroke='%23C69749' stroke-opacity='0.28'/%3E%3C/g%3E%3Cg fill='%239E2A47' fill-opacity='0.24'%3E%3Ccircle cx='68' cy='54' r='2.4'/%3E%3Ccircle cx='68' cy='18' r='1.6'/%3E%3Ccircle cx='68' cy='102' r='1.6'/%3E%3Ccircle cx='40' cy='108' r='1.4'/%3E%3Ccircle cx='96' cy='108' r='1.4'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 136px 136px;
+  opacity: 0.48;
+  animation: driftPaisley4 44s linear infinite;
+  will-change: transform;
+}
+
+/* Harmonized dark maroon zari patterns for Bridal & Seasonal Offers bands */
+.pattern-dark-bridal {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23EAD097' stroke-opacity='0.12' stroke-width='0.9'%3E%3Cpath d='M70 10 L130 70 L70 130 L10 70 Z'/%3E%3Cpath d='M70 30 C82 48 82 60 70 70 C58 60 58 48 70 30 Z' stroke-opacity='0.16'/%3E%3Cpath d='M70 110 C82 92 82 80 70 70 C58 80 58 92 70 110 Z' stroke-opacity='0.16'/%3E%3Cpath d='M30 70 C48 58 60 58 70 70 C60 82 48 82 30 70 Z' stroke-opacity='0.16'/%3E%3Cpath d='M110 70 C92 58 80 58 70 70 C80 82 92 82 110 70 Z' stroke-opacity='0.16'/%3E%3C/g%3E%3Cg fill='%23EAD097' fill-opacity='0.18'%3E%3Ccircle cx='70' cy='70' r='2.2'/%3E%3Ccircle cx='0' cy='0' r='1.5'/%3E%3Ccircle cx='140' cy='0' r='1.5'/%3E%3Ccircle cx='0' cy='140' r='1.5'/%3E%3Ccircle cx='140' cy='140' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 140px 140px;
+  opacity: 0.58;
+  animation: driftLotus2 44s linear infinite;
+  will-change: transform;
+}
+
+.pattern-dark-offers {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80' viewBox='0 0 160 80'%3E%3Cg fill='none' stroke='%23EAD097' stroke-opacity='0.13' stroke-width='0.9'%3E%3Cpath d='M0 40 A40 40 0 0 1 80 40 A40 40 0 0 1 160 40'/%3E%3Cpath d='M-40 80 A40 40 0 0 1 40 80 A40 40 0 0 1 120 80 A40 40 0 0 1 200 80' stroke-opacity='0.1'/%3E%3Cpath d='M40 20 L48 28 L40 36 L32 28 Z'/%3E%3Cpath d='M120 20 L128 28 L120 36 L112 28 Z'/%3E%3C/g%3E%3Cg fill='%23EAD097' fill-opacity='0.2'%3E%3Ccircle cx='40' cy='28' r='1.6'/%3E%3Ccircle cx='120' cy='28' r='1.6'/%3E%3Ccircle cx='80' cy='68' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 160px 80px;
+  opacity: 0.58;
+  animation: driftZari3 38s linear infinite;
+  will-change: transform;
+}
+
+/* Accessible range slider for bridal look comparison */
+input[type="range"].comparison-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+input[type="range"].comparison-range:focus-visible {
+  outline: 2px solid #EAD097;
+  outline-offset: 2px;
+}
+
+input[type="range"].comparison-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 2px;
+  height: 100%;
+  background: transparent;
+}
+
+/* Optical eased split-stage image blend masks into rich maroon sanctuary backdrop */
+.hero-image-stage-mask {
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 56%,
+    rgba(0, 0, 0, 0.94) 66%,
+    rgba(0, 0, 0, 0.76) 76%,
+    rgba(0, 0, 0, 0.46) 85%,
+    rgba(0, 0, 0, 0.16) 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 56%,
+    rgba(0, 0, 0, 0.94) 66%,
+    rgba(0, 0, 0, 0.76) 76%,
+    rgba(0, 0, 0, 0.46) 85%,
+    rgba(0, 0, 0, 0.16) 93%,
+    transparent 100%
+  );
+}
+
+@media (min-width: 1024px) {
+  .hero-image-stage-mask {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.08) 7%,
+      rgba(0, 0, 0, 0.28) 15%,
+      rgba(0, 0, 0, 0.58) 24%,
+      rgba(0, 0, 0, 0.84) 34%,
+      rgba(0, 0, 0, 0.96) 44%,
+      #000 54%,
+      #000 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.08) 7%,
+      rgba(0, 0, 0, 0.28) 15%,
+      rgba(0, 0, 0, 0.58) 24%,
+      rgba(0, 0, 0, 0.84) 34%,
+      rgba(0, 0, 0, 0.96) 44%,
+      #000 54%,
+      #000 100%
+    );
+  }
+}
+
+/* Portrait edge blends tuned separately for light cream vs deep maroon frames */
+.portrait-blend-light {
+  -webkit-mask-image: radial-gradient(
+    ellipse 104% 106% at 50% 46%,
+    #000 66%,
+    rgba(0, 0, 0, 0.96) 76%,
+    rgba(0, 0, 0, 0.78) 87%,
+    rgba(0, 0, 0, 0.44) 95%,
+    rgba(0, 0, 0, 0.18) 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 104% 106% at 50% 46%,
+    #000 66%,
+    rgba(0, 0, 0, 0.96) 76%,
+    rgba(0, 0, 0, 0.78) 87%,
+    rgba(0, 0, 0, 0.44) 95%,
+    rgba(0, 0, 0, 0.18) 100%
+  );
+}
+
+.portrait-blend-dark,
+.portrait-blend-edge {
+  -webkit-mask-image: radial-gradient(
+    ellipse 96% 98% at 50% 44%,
+    #000 56%,
+    rgba(0, 0, 0, 0.92) 68%,
+    rgba(0, 0, 0, 0.68) 80%,
+    rgba(0, 0, 0, 0.34) 91%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 96% 98% at 50% 44%,
+    #000 56%,
+    rgba(0, 0, 0, 0.92) 68%,
+    rgba(0, 0, 0, 0.68) 80%,
+    rgba(0, 0, 0, 0.34) 91%,
+    transparent 100%
+  );
+}
+
+/* Seamless cosine-eased maroon-alpha section fades (zero pink banding or harsh seam) */
+.bridge-hero-to-cream {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(42, 6, 12, 1) 0%,
+      rgba(42, 6, 12, 0.94) 14%,
+      rgba(42, 6, 12, 0.80) 28%,
+      rgba(42, 6, 12, 0.58) 44%,
+      rgba(42, 6, 12, 0.34) 60%,
+      rgba(42, 6, 12, 0.14) 76%,
+      rgba(42, 6, 12, 0.04) 90%,
+      rgba(42, 6, 12, 0) 100%
+    ),
+    #FAF5EE;
+}
+
+.bridge-cream-to-bridal {
+  background: linear-gradient(
+    180deg,
+    rgba(62, 9, 19, 0) 0%,
+    rgba(62, 9, 19, 0.04) 12%,
+    rgba(62, 9, 19, 0.14) 26%,
+    rgba(62, 9, 19, 0.34) 42%,
+    rgba(62, 9, 19, 0.58) 58%,
+    rgba(62, 9, 19, 0.80) 74%,
+    rgba(62, 9, 19, 0.94) 88%,
+    rgba(62, 9, 19, 1) 100%
+  );
+}
+
+.bridge-bridal-to-cream {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(42, 6, 12, 1) 0%,
+      rgba(42, 6, 12, 0.94) 14%,
+      rgba(42, 6, 12, 0.80) 28%,
+      rgba(42, 6, 12, 0.58) 44%,
+      rgba(42, 6, 12, 0.34) 60%,
+      rgba(42, 6, 12, 0.14) 76%,
+      rgba(42, 6, 12, 0.04) 90%,
+      rgba(42, 6, 12, 0) 100%
+    ),
+    #FAF5EE;
+}
+
+.bridge-cream-to-contact {
+  background: linear-gradient(
+    180deg,
+    rgba(42, 6, 12, 0) 0%,
+    rgba(42, 6, 12, 0.04) 12%,
+    rgba(42, 6, 12, 0.14) 26%,
+    rgba(42, 6, 12, 0.34) 42%,
+    rgba(42, 6, 12, 0.58) 58%,
+    rgba(42, 6, 12, 0.80) 74%,
+    rgba(42, 6, 12, 0.94) 88%,
+    rgba(42, 6, 12, 1) 100%
+  );
+}
+
+/* Vertical feathered alpha mask so #offers horizontal gradient melts into live cream tapestry */
+.offer-band-mask {
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.14) 3%,
+    rgba(0, 0, 0, 0.42) 6%,
+    rgba(0, 0, 0, 0.76) 9.5%,
+    rgba(0, 0, 0, 0.96) 13%,
+    #000 16%,
+    #000 84%,
+    rgba(0, 0, 0, 0.96) 87%,
+    rgba(0, 0, 0, 0.76) 90.5%,
+    rgba(0, 0, 0, 0.42) 94%,
+    rgba(0, 0, 0, 0.14) 97%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.14) 3%,
+    rgba(0, 0, 0, 0.42) 6%,
+    rgba(0, 0, 0, 0.76) 9.5%,
+    rgba(0, 0, 0, 0.96) 13%,
+    #000 16%,
+    #000 84%,
+    rgba(0, 0, 0, 0.96) 87%,
+    rgba(0, 0, 0, 0.76) 90.5%,
+    rgba(0, 0, 0, 0.42) 94%,
+    rgba(0, 0, 0, 0.14) 97%,
+    transparent 100%
+  );
+}
+
+/* Elevated z-index glass cards with clean background separation */
+.card-layer {
+  position: relative;
+  z-index: 20;
+  isolation: isolate;
+  min-width: 0;
+}
+
+section[id] {
+  scroll-margin-top: 60px;
+}
+
+/* Prevent horizontal scrollbar bleed on mobile grids */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
